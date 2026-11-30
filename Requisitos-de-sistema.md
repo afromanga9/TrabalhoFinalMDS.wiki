@@ -1,1 +1,2 @@
 * O sistema só deve permitir o cancelamento de reservas até ao prazo de um 1 dia, antes da utilização do espaço.
+* As notificações que são enviadas para os utilizadores devem ser em formato de email com a respetiva informação, ou também dentro do próprio sistema deve haver uma aba de notificação
