@@ -26,7 +26,13 @@
 * Na devolução de equipamento, o sistema deve permitir registar o estado do equipamento e eventuais danos.
 ***
 * O utilizador deve conseguir consultar as próprias reservas e o respetivo estado a qualquer momento.
+* Deve ser possível ao gestor listar todas as reservas dos seus espaços.
+* Deve ser possível ao gestor consultar o histórico e a taxa de ocupação de cada espaço.
 ***
+* Os utilizadores devem ser notificados quando uma reserva é aprovada, rejeitada, cancelada ou afetada por uma indisponibilidade.
+***
+*
+*
 
 
 
