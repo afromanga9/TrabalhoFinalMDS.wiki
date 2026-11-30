@@ -38,9 +38,12 @@
 # Notificações
 * O sistema deve enviar um email ao utilizador em cada evento de notificação, associado à respetiva reserva ou requisição.
 * O sistema deve guardar cada notificação numa secção própria do sistema ("Notificações"), onde o utilizador a consulta.
+* O corpo da mensagem da notificação deve conter [...]
 * O sistema deve assinalar as notificações como lidas ou não lidas.
 ***
+# Controlo de acesso
+* O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
+*O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
+***
 
-* Caso haja indisponibilidade de alguma reserva o sistema deve...
 
-...
