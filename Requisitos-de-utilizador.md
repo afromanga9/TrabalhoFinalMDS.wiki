@@ -20,6 +20,16 @@
 ***
 * O sistema deve permitir confirmar a utilização do espaço no início da reserva.
 * O sistema deve permitir cancelar uma reserva até um determinado prazo antes do início.
+***
+* Deve ser possível consultar o equipamento disponível num determinado período, com a quantidade de cada tipo.
+* O sistema deve permitir requisitar equipamento de forma isolada ou associado à reserva de um espaço.
+* Na devolução de equipamento, o sistema deve permitir registar o estado do equipamento e eventuais danos.
+***
+* O utilizador deve conseguir consultar as próprias reservas e o respetivo estado a qualquer momento.
+***
+
+
+
 
 
 
