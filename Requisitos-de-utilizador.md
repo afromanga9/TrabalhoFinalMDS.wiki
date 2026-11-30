@@ -35,16 +35,16 @@
 # Consulta
 * O utilizador deve conseguir consultar as próprias reservas e o respetivo estado a qualquer momento.
 * Deve ser possível ao gestor listar todas as reservas dos seus espaços.
-* Deve ser possível ao gestor consultar o histórico e a taxa de ocupação de cada espaço.
+* Deve ser possível ao gestor consultar o histórico de cada espaço.
 ***
 # Notificações
 * Os utilizadores devem ser notificados quando uma reserva é aprovada, rejeitada, cancelada ou afetada por uma indisponibilidade.
 ***
 # Regras que afetam o utilizador
 * Alunos só podem reservar os espaços que lhes são permitidos.
-* Alunos têm um limite de horas de reserva por semana.
-* Utilizadores com várias não comparências ficam impedidos de fazer novas reservas durante um período.
-* Utilizadores com equipamento por devolver fora do prazo não podem fazer novas requisições.
+* \\ Alunos têm um limite de horas de reserva por semana.
+* \\ Utilizadores com várias não comparências ficam impedidos de fazer novas reservas durante um período.
+* \\ Utilizadores com equipamento por devolver fora do prazo não podem fazer novas requisições.
 ***
 # Administração
 * Deve ser possível ao administrador registar gestores e associá-los a um departamento ou serviço.
