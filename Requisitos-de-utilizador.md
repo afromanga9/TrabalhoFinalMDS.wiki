@@ -17,8 +17,9 @@
 * O sistema deve mostrar o equipamento disponível que pode ser requisitado. 
 * O sistema deve indicar a quantidade existente para cada tipo de equipamento.
 * Os utilizadores podem requisitar equipamento de forma isolada ou associado à reserva de um espaço.
-* O sistema deve também permitir ser possível fazer reservas recorrentes.
+* Os utilizadores devem poder fazer reservas recorrentes.
 * A pesquisa de espaços deve poder ser filtrada por edifício, tipo de espaço, lotação mínima e equipamento existente.
+
 ***
 
 * Os alunos só podem reservar alguns espaços e têm um limite de horas de reserva por semana.
