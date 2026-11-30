@@ -1,1 +1,1 @@
-.
+* O sistema só deve permitir o cancelamento de reservas até ao prazo de um 1 dia, antes da utilização do espaço.
