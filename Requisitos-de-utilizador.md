@@ -1,29 +1,27 @@
-* Os utilizadores devem poder entrar no sistema com a sua conta institucional da Universidade de Évora.
-* Os utilizadores devem ser identificados automaticamente pelo tipo de conta (aluno, docente, funcionário ou gestor), de modo a que lhes sejam aplicadas as regras correspondentes.
-* Os gestores só devem poder aceder às funções de gestão dos espaços do seu departamento ou serviço.
-* Os administradores devem poder criar contas de gestor e associá-las a um departamento ou serviço.
-
+* Deve ser possível entrar no sistema com a conta institucional da Universidade de Évora.
+* Cada utilizador deve ter acesso apenas às funções correspondentes ao seu tipo de conta (aluno, docente, funcionário ou gestor).
 ***
-
-* O sistema deve permitir criar, editar e remover espaços. 
-* Os gestores devem poder aprovar ou rejeitar pedidos de reserva, indicando o motivo em caso de rejeição.
-* O sistema deve especificar as características de cada espaço, incluindo o edifício onde se encontra e o tipo de espaço.
-* O sistema deve indicar a lotação máxima, o equipamento fixo existente e o horário em que pode ser utilizado.
-* Os utilizadores devem conseguir pesquisar espaços disponíveis.
-* Os utilizadores podem fazer um pedido de reserva para uso de espaços.
-* Os utilizadores devem poder confirmar a utilização do espaço no início da reserva.
-* Os utilizadores devem poder consultar as suas reservas e o respetivo estado a qualquer momento.
-* Os utilizadores devem poder cancelar as suas reservas até um determinado período antes do início.
-* O sistema deve mostrar o equipamento disponível que pode ser requisitado. 
-* O sistema deve indicar a quantidade existente para cada tipo de equipamento.
-* Os utilizadores podem requisitar equipamento de forma isolada ou associado à reserva de um espaço.
-* Os utilizadores devem poder fazer reservas recorrentes.
-* A pesquisa de espaços deve poder ser filtrada por edifício, tipo de espaço, lotação mínima e equipamento existente.
-
+* O sistema deve permitir criar, editar e remover espaços dos departamentos ou serviços sob responsabilidade do gestor.
+* O sistema deve permitir registar, para cada espaço, o edifício, o tipo de espaço, a lotação máxima, o equipamento fixo e o horário de utilização.
+* O sistema deve permitir marcar um espaço como indisponível durante um período, por exemplo para manutenção ou obras.
 ***
+* O sistema deve permitir definir os tipos de equipamento requisitado e a quantidade existente de cada um.
+* O sistema deve permitir marcar equipamento como indisponível durante um período.
+***
+* O sistema deve permitir pesquisar espaços disponíveis num determinado dia e hora.
+* O sistema deve permitir filtrar a pesquisa por edifício, tipo de espaço, lotação mínima e equipamento existente.
+* O sistema deve permitir pedir a reserva de um espaço, indicando a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
+* O sistema deve permitir fazer reservas recorrentes, por exemplo semanais, até uma data indicada.
+* Deve ser possível saber, ao pedir uma reserva, se ela não pode ser feita por sobreposição com outra reserva aprovada ou com uma atividade letiva.
+***
+* Deve ser possível saber de imediato se uma reserva de sala de reuniões, feita por docente ou funcionário, ficou aprovada.
+* Deve ser possível ao gestor aprovar ou rejeitar os pedidos dos seus espaços, indicando o motivo em caso de rejeição.
+* O requerente deve ser informado da decisão tomada.
+***
+* O sistema deve permitir confirmar a utilização do espaço no início da reserva.
+* O sistema deve permitir cancelar uma reserva até um determinado prazo antes do início.
 
-* Os alunos só podem reservar alguns espaços e têm um limite de horas de reserva por semana.
-* As reservas de salas de reuniões feitas por docentes e funcionários são aprovadas automaticamente, desde que o espaço esteja disponível.
-* Os pedidos de reserva que não se enquadrem na aprovação imediata devem ser aprovados ou rejeitados pelo gestor responsável pelo espaço.
-* Os utilizadores com não comparências repetidas ficam impedidos de fazer novas reservas durante um período.
-* Os utilizadores com equipamento por devolver fora do prazo não podem fazer novas requisições.
+
+
+
+
