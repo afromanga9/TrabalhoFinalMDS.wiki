@@ -17,6 +17,7 @@
 * O sistema deve permitir pedir a reserva de um espaço, indicando a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
 * O sistema deve permitir fazer reservas recorrentes, por exemplo semanais, até uma data indicada.
 * Deve ser possível saber, ao pedir uma reserva, se ela não pode ser feita por sobreposição com outra reserva aprovada ou com uma atividade letiva.
+* Os gestores devem conseguir consultar a taxa de ocupação da sala.
 ***
 # Aprovação
 * Deve ser possível saber de imediato se uma reserva de sala de reuniões, feita por docente ou funcionário, ficou aprovada.
@@ -42,9 +43,6 @@
 ***
 # Regras que afetam o utilizador
 * Alunos só podem reservar os espaços que lhes são permitidos.
-* \\ Alunos têm um limite de horas de reserva por semana.
-* \\ Utilizadores com várias não comparências ficam impedidos de fazer novas reservas durante um período.
-* \\ Utilizadores com equipamento por devolver fora do prazo não podem fazer novas requisições.
 ***
 # Administração
 * Deve ser possível ao administrador registar gestores e associá-los a um departamento ou serviço.
