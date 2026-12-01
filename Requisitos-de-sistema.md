@@ -5,12 +5,13 @@
 * O sistema deve verificar as permissões de reserva por tipo de conta, incluindo a restrição de salas de reuniões para alunos(alunos não têm acesso a salas de reuniões).
 * O sistema deve verificar o limite semanal de horas dos alunos, contando as reservas aprovadas e pendentes da semana civil (segunda a domingo) e excluindo as canceladas e rejeitadas.
 * O sistema deve verificar que o número de participantes não excede a lotação máxima do espaço definida pelo gestor do espaço.
+* O sistema deve calcular a taxa de ocupação.
 ***
 # Aprovação e encaminhamento
 * O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitas por docentes e funcionários, desde que o espaço esteja disponível.
 * O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
 * O sistema deve enviar um alerta ao gestor quando um pedido fica pendente durante um prazo definido. [A definir: prazo do alerta.]
-* O sistema deve aplicar a regra definida quando o gestor não decide dentro do prazo. [A definir: aprovar, rejeitar ou escalar.]
+* O sistema deve aplicar a regra definida quando o gestor não decide dentro do prazo. [A definir: aprovar, rejeitar ou escalar.] 
 ***
 # Cancelamento
 * O sistema deve permitir o cancelamento de uma reserva apenas até 24 horas antes do seu início.
