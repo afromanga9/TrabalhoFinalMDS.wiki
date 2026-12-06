@@ -1,3 +1,6 @@
+# Autenticação e controlo de acesso
+*
+***
 # Validação de reservas
 * O sistema deve impedir a aprovação de reservas que se sobreponham a outra reserva aprovada para o mesmo espaço.
 * O sistema deve dar prioridade às atividades letivas: em caso de pedidos sobrepostos, escolhe a reserva associada a uma atividade letiva, e cancela automaticamente as reservas aprovadas que coincidam com uma atividade letiva, notificando os utilizadores afetados.
