@@ -26,6 +26,7 @@
 * O sistema deve permitir filtrar a pesquisa por edifício, tipo de espaço, lotação mínima e equipamento existente.
 * O sistema deve permitir pedir a reserva de um espaço, indicando a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
 * O sistema deve permitir fazer reservas recorrentes, por exemplo semanais, até uma data indicada.
+* O sistema deve verificar as permissões de reserva por tipo de conta.
 * Deve ser possível saber, ao pedir uma reserva, se ela não pode ser feita por sobreposição com outra reserva aprovada ou com uma atividade letiva.
 * Os gestores devem conseguir consultar histórico de pedidos e taxa de ocupação dos espaços.
 ***
