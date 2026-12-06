@@ -20,26 +20,33 @@
 * O sistema deve permitir que o gestor responsável pelo espaço levante o bloqueio antes do fim do prazo, e levantá-lo automaticamente após 30 dias.
 ***
 # Equipamento
-* O sistema deve permitir a requisição de equipamento de forma isolada ou associada a uma reserva de espaço.
-O sistema deve cancelar a requisição de equipamento associada a uma reserva que seja cancelada ou rejeitada.
-O sistema deve registar o levantamento e a devolução de cada equipamento, com a data.
-O sistema deve permitir que o gestor do espaço defina o prazo de devolução do equipamento, que é de 48 horas.
-O sistema deve assinalar como em atraso o equipamento não devolvido dentro desse prazo, e bloquear novas requisições ao utilizador enquanto o equipamento não for devolvido.
-O sistema deve impedir que equipamento marcado como indisponível seja incluído em novas requisições.
+* O sistema deve cancelar a requisição de equipamento associada a uma reserva que seja cancelada ou rejeitada.
+* O sistema deve registar o levantamento e a devolução de cada equipamento, com a data.
+* O sistema deve permitir que o gestor do espaço defina o prazo de devolução do equipamento, que é de 48 horas.
+* O sistema deve assinalar como em atraso o equipamento não devolvido dentro desse prazo, e bloquear novas requisições ao utilizador enquanto o equipamento não for devolvido.
+* O sistema deve impedir que equipamento marcado como indisponível seja incluído em novas requisições.
 ***
 # Consulta e relatórios
 * O sistema deve mostrar a cada utilizador as suas reservas e o respetivo estado.
 * O sistema deve mostrar ao gestor todas as reservas dos espaços que gere.
+* O sistema deve apresentar ao gestor o histórico de pedidos de cada espaço.
+* O sistema deve calcular, mensalmente, a taxa de ocupação de cada espaço como o tempo ocupado a dividir pelo tempo disponível no horário de utilização, em percentagem, considerando apenas as reservas confirmadas.
 ***
 # Notificações
-* O sistema deve enviar um email ao utilizador em cada evento de notificação, associado à respetiva reserva ou requisição.
+* O sistema deve enviar um email ao utilizador sempre que uma reserva ou requisição é aprovada, rejeitada, cancelada, afetada por uma indisponibilidade ou cancelada por uma atividade letiva.
+* O email deve identificar o evento, o espaço ou equipamento, a data e a hora e, quando aplicável, o motivo.
+* O motivo do email deve ser genérico, mas corresponder ao que aconteceu. Por exemplo, em caso de indisponibilidade: "o espaço ficou indisponível para manutenção no período da sua reserva".
 * O sistema deve guardar cada notificação numa secção própria do sistema ("Notificações"), onde o utilizador a consulta.
-* O corpo da mensagem da notificação deve conter [...]
-* O sistema deve assinalar as notificações como lidas ou não lidas.
+* O sistema deve assinalar cada notificação como lida ou não lida.
+***
+# Indisponibilidade
+* O sistema deve permitir marcar um espaço ou equipamento como indisponível durante um período.
+* O sistema deve impedir novas reservas ou requisições do espaço ou equipamento durante esse período.
+* O sistema deve cancelar automaticamente as reservas já existentes nesse período e notificar os utilizadores afetados.
 ***
 # Controlo de acesso
 * O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
-*O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
+* O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
 
 
 
