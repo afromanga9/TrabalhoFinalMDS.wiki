@@ -5,29 +5,27 @@
 * O sistema deve verificar que o número de participantes não excede a lotação máxima do espaço definida pelo gestor do espaço.
 ***
 # Aprovação e encaminhamento
-O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitas por docentes e funcionários, desde que o espaço esteja disponível.
-O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
-O sistema deve enviar um alerta ao gestor quando um pedido fica pendente há 24 horas.
-O sistema deve aprovar automaticamente um pedido pendente que o gestor não tenha decidido após o alerta, desde que o espaço esteja disponível.
+* O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitas por docentes e funcionários, desde que o espaço esteja disponível.
+* O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
+* O sistema deve enviar um alerta ao gestor quando um pedido fica pendente há 24 horas.
+* O sistema deve aprovar automaticamente um pedido pendente que o gestor não tenha decidido após o alerta, desde que o espaço esteja disponível.
 ***
 # Cancelamento
-* O sistema deve permitir o cancelamento de uma reserva apenas até 24 horas antes do seu início.
-* O sistema deve impedir o cancelamento de reservas com menos de 24 horas para o início.
+* O sistema deve permitir o cancelamento de uma reserva apenas até 24 horas antes do seu início, e impedi-lo depois desse prazo.
 ***
 # Confirmação e não comparência
-* O sistema deve permitir a confirmação da utilização de uma reserva numa janela de 15 minutos. 
-* O sistema deve contar as não comparências de cada utilizador
-* O sistema deve libertar automaticamente as reservas não confirmadas no início, registando-as como não comparência.
-* O sistema deve bloquear novas reservas a utilizadores com 3 não comparências, durante um período de 30 dias.
-* O sistema deve bloquear novas requisições a utilizadores com equipamento em atraso.
-* O sistema deve permitir que um gestor levante o bloqueio antes do fim do prazo.
+* O sistema deve permitir a confirmação da utilização de uma reserva durante uma janela de 15 minutos, a contar do início da reserva.
+* O sistema deve libertar automaticamente as reservas não confirmadas no fim da janela, registando-as como não comparência.
+* O sistema deve contar as não comparências de cada utilizador e bloqueá-lo para novas reservas durante 30 dias ao atingir três.
+* O sistema deve permitir que o gestor responsável pelo espaço levante o bloqueio antes do fim do prazo, e levantá-lo automaticamente após 30 dias.
 ***
 # Equipamento
-* O sistema deve permitir a requisição de equipamento de forma isolada ou associado a uma reserva de espaço.
-* O sistema deve cancelar a requisição de equipamento associada a uma reserva de espaço que seja cancelada ou rejeitada.
-* O sistema deve registar o levantamento e a devolução de cada equipamento, com a data.
-* O sistema deve bloquear novas requisições de equipamento a utilizadores com equipamento em atraso.
-* O sistema deve impedir que equipamento marcado como indisponível seja incluído em novas requisições.
+* O sistema deve permitir a requisição de equipamento de forma isolada ou associada a uma reserva de espaço.
+O sistema deve cancelar a requisição de equipamento associada a uma reserva que seja cancelada ou rejeitada.
+O sistema deve registar o levantamento e a devolução de cada equipamento, com a data.
+O sistema deve permitir que o gestor do espaço defina o prazo de devolução do equipamento, que é de 48 horas.
+O sistema deve assinalar como em atraso o equipamento não devolvido dentro desse prazo, e bloquear novas requisições ao utilizador enquanto o equipamento não for devolvido.
+O sistema deve impedir que equipamento marcado como indisponível seja incluído em novas requisições.
 ***
 # Consulta e relatórios
 * O sistema deve mostrar a cada utilizador as suas reservas e o respetivo estado.
