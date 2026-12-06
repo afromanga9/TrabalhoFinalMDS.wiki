@@ -39,9 +39,8 @@
 ***
 # Notificações
 * Os utilizadores devem ser notificados em relação ao estado ou confirmação da reserva
-***
-# Administração
-* Deve ser possível ao administrador registar gestores e associá-los a um departamento ou serviço.
+
+
 
 
 
