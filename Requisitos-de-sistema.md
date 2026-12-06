@@ -1,17 +1,14 @@
 # Validação de reservas
 * O sistema deve impedir a aprovação de reservas que se sobreponham a outra reserva aprovada para o mesmo espaço.
-* O sistema deve dar prioridade às atividades letivas sobre as restantes reservas, ou seja, caso haja dois pedidos de reserva sobrepostos o sistema vai escolher a reserva associada a uma atividade letiva.
-* O sistema deve cancelar automaticamente as reservas que coincidam com uma atividade letiva e notificar os utilizadores afetados.
-* O sistema deve verificar as permissões de reserva por tipo de conta, incluindo a restrição de salas de reuniões para alunos(alunos não têm acesso a salas de reuniões).
-* O sistema deve verificar o limite semanal de horas dos alunos, contando as reservas aprovadas e pendentes da semana civil (segunda a domingo) e excluindo as canceladas e rejeitadas.
+* O sistema deve dar prioridade às atividades letivas: em caso de pedidos sobrepostos, escolhe a reserva associada a uma atividade letiva, e cancela automaticamente as reservas aprovadas que coincidam com uma atividade letiva, notificando os utilizadores afetados.
+* O sistema deve recusar os pedidos de alunos que ultrapassem o limite de 6 horas de reserva por semana civil (segunda a domingo), contando as reservas aprovadas e pendentes e excluindo as canceladas e rejeitadas.
 * O sistema deve verificar que o número de participantes não excede a lotação máxima do espaço definida pelo gestor do espaço.
-* O sistema deve calcular a taxa de ocupação.
 ***
 # Aprovação e encaminhamento
-* O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitas por docentes e funcionários, desde que o espaço esteja disponível.
-* O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
-* O sistema deve enviar um alerta ao gestor quando um pedido fica pendente durante um prazo definido. [A definir: prazo do alerta.]
-* O sistema deve aplicar a regra definida quando o gestor não decide dentro do prazo. [A definir: aprovar, rejeitar ou escalar.] 
+O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitas por docentes e funcionários, desde que o espaço esteja disponível.
+O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
+O sistema deve enviar um alerta ao gestor quando um pedido fica pendente há 24 horas.
+O sistema deve aprovar automaticamente um pedido pendente que o gestor não tenha decidido após o alerta, desde que o espaço esteja disponível.
 ***
 # Cancelamento
 * O sistema deve permitir o cancelamento de uma reserva apenas até 24 horas antes do seu início.
@@ -45,6 +42,6 @@
 # Controlo de acesso
 * O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
 *O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
-***
+
 
 
