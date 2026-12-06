@@ -1,5 +1,6 @@
 # Autenticação e controlo de acesso
-*
+* O sistema deve reconhecer o tipo de conta de cada utilizador (aluno, docente, funcionário, gestor ou administrador) e permitir o acesso apenas às funções correspondentes.
+* O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
 ***
 # Validação de reservas
 * O sistema deve impedir a aprovação de reservas que se sobreponham a outra reserva aprovada para o mesmo espaço.
@@ -32,7 +33,7 @@
 # Consulta e relatórios
 * O sistema deve mostrar a cada utilizador as suas reservas e o respetivo estado.
 * O sistema deve mostrar ao gestor todas as reservas dos espaços que gere.
-* O sistema deve apresentar ao gestor o histórico de pedidos de cada espaço.
+* O sistema deve apresentar apenas ao gestor do espaço o histórico de pedidos.
 * O sistema deve calcular, mensalmente, a taxa de ocupação de cada espaço como o tempo ocupado a dividir pelo tempo disponível no horário de utilização, em percentagem, considerando apenas as reservas confirmadas.
 ***
 # Notificações
