@@ -1,1 +1,1 @@
-<img width="1275" height="1170" alt="Diagrama MS" src="https://github.com/user-attachments/assets/2dbaa092-6613-49df-ad27-db8f89654a8a" />
+<img width="1185" height="1159" alt="Diagrama Use Cases" src="https://github.com/user-attachments/assets/076c22dd-e364-4cb8-9c11-79b2c873759b" />
