@@ -91,188 +91,202 @@
 
 ***
 
-Nome: Consultar notificações
-Ator principal: Utilizador
+**Nome: Consultar notificações**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador abre a secção Notificações.
+2. O sistema mostra as notificações, por ordem cronológica, com o estado lida ou não lida.
+3. O utilizador marca uma notificação como lida ou não lida.
+
+***
+
+**Nome: Confirmar utilização de espaço**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador seleciona a reserva aprovada do espaço que está a utilizar.
+2. O sistema verifica que a confirmação ocorre entre o início da reserva e os 15 minutos seguintes.
+3. O sistema regista a confirmação com a data e a hora.
+**Extensões:**
+> 2a. Os 15 minutos já passaram: o sistema recusa a confirmação.
+
+***
+
+**Nome: Registar levantamento de equipamento**
+* Ator principal: Utilizador e Gestor
+* Comportamento normal:
+1. O utilizador e gestor seleciona a requisição ativa do utilizador.
+2. O utilizador e gestor regista o levantamento com a data.
+3. O sistema calcula a data prevista de devolução, com base no prazo definido para o equipamento.
+
+***
+
+**Nome: Registar devolução de equipamento**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O Gestor seleciona a requisição a devolver.
+2. O Gestor regista a data da devolução.
+3. O Gestor regista o estado do equipamento (segue-se Registar estado do equipamento).
+4. O sistema altera o estado da requisição para Devolvida e desbloqueia novas requisições do utilizador.
+* Extensões:
+> 2a. A devolução é posterior à data prevista: a requisição já está em atraso. O sistema regista a devolução fora de prazo.
+
+***
+
+**Nome: Registar estado do equipamento**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor indica o estado do equipamento.
+2. Se houver danos, o gestor descreve os danos.
+3. O sistema guarda o estado e os danos na devolução.
+
+***
+
+**Nome: Ver reservas dos espaços**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um espaço do seu departamento.
+2. O sistema mostra todas as reservas desse espaço, com o utilizador, o período e o estado.
+
+***
+
+**Nome: Aprovar ou rejeitar pedido de reserva**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um pedido Pendente de um espaço do seu departamento.
+2. O gestor escolhe aprovar.
+3. O sistema altera o estado da reserva para Aprovada e regista a decisão.
+4. O sistema notifica o utilizador.
+* Extensões:
+> 2a. O gestor escolhe rejeitar: o sistema pede o motivo, altera o estado para Rejeitada e cancela as requisições associadas.
+> 2b. O pedido está pendente há 24 horas: o sistema envia ao gestor um alerta (AlertaGestor).
+> 2c. O gestor não decide até ao prazo de decisão: o sistema aprova a reserva automaticamente, se o espaço estiver disponível.
+
+***
+
+**Nome: Registar atividade letiva**
+* Ator principal: Gestor
+* Inclui: Cancelar reservas coincidentes
+* Comportamento normal:
+1. O gestor seleciona a opção Registar atividade letiva.
+2. O gestor indica o espaço, o nome, a data e a hora de início e de fim da atividade.
+3. O sistema guarda a atividade letiva.
+4. O sistema cancela as reservas aprovadas que coincidem com a atividade (segue-se Cancelar reservas coincidentes).
+5. O sistema confirma o registo.
+* Extensões:
+> 2a. O espaço não pertence ao departamento do gestor: o sistema recusa o registo.
+
+***
+
+**Nome: Criar espaço**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona a opção Criar espaço.
+2. O gestor indica o nome, o edifício, o tipo de espaço, a lotação máxima, o equipamento fixo, o horário de utilização e se o espaço é reservável por alunos.
+3. O sistema associa o espaço ao departamento do gestor.
+4. O sistema confirma a criação.
+
+***
+
+**Nome: Editar espaço**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um espaço do seu departamento.
+2. O gestor altera os dados do espaço.
+3. O sistema guarda as alterações e confirma.
+* Extensões:
+> 1a. O espaço não pertence ao departamento do gestor: o sistema recusa a alteração.
+
+***
+
+**Nome: Remover espaço**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um espaço do seu departamento.
+2. O gestor confirma a remoção.
+3. O sistema remove o espaço e confirma.
+* Extensões:
+> 2a. O espaço tem reservas aprovadas futuras: o sistema avisa o gestor e pede que trate primeiro dessas reservas.
+
+***
+
+**Nome: Marcar espaço como indisponível**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um espaço ou equipamento do seu departamento.
+2. O gestor indica o período e o motivo (por exemplo, manutenção).
+3. O sistema bloqueia novas reservas ou requisições desse recurso no período.
+4. O sistema cancela as reservas já existentes no período.
+5. O sistema notifica os utilizadores afetados.
+* Extensões:
+> 2a. O período indicado já passou: o sistema recusa a operação.
+
+***
+
+**Nome: Gerir equipamento requisitável**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um equipamento do seu departamento.
+2. O gestor define a quantidade existente e o prazo de devolução.
+3. O sistema guarda as alterações e confirma.
+* Extensões:
+> 2a. O gestor quer tornar o equipamento indisponível: segue-se Marcar espaço como indisponível.
+
+***
+
+**Nome: Levantar bloqueio por não comparências**
+* Ator principal: Gestor
+* Comportamento normal:
+1. O gestor seleciona um utilizador bloqueado num dos seus espaços.
+2. O gestor levanta o bloqueio antes do fim do prazo de 30 dias.
+3. O sistema regista o levantamento e permite novas reservas ao utilizador.
+
+***
+
+**Nome: Consultar histórico**
+* Ator principal: Gestor
+* Inclui: Taxa de ocupação
+* Comportamento normal:
+1. O gestor seleciona um espaço do seu departamento.
+2. O sistema mostra o histórico de pedidos do espaço.
+3. O gestor pode consultar a taxa de ocupação do espaço.
+
+***
+
+**Nome: Taxa de ocupação**
+* Ator principal: Gestor 
+* Comportamento normal:
+1. O sistema calcula, para o mês escolhido, o tempo ocupado a dividir pelo tempo disponível no horário do espaço.
+2. O sistema considera apenas as reservas confirmadas.
+3. O sistema apresenta a percentagem.
+
+***
+
+**Nome: Registar gestor**
+* Ator principal: Administrador
+* Inclui: Associar gestor a departamento
+* Comportamento normal:
+1. O administrador indica o nome e o email institucional do gestor.
+2. O sistema cria a conta do gestor.
+3. O sistema associa o gestor a um departamento (segue-se Associar gestor a departamento).
+* Extensões:
+> 2a. O email já está registado: o sistema recusa o registo.
+
+***
+
+**Nome: Associar gestor a departamento**
+* Ator principal: Administrador 
+* Comportamento normal:
+1. O administrador seleciona um gestor e um departamento.
+2. O sistema cria a associação entre o gestor e o departamento.
+3. O sistema confirma a associação.
+
+***
+
+**Nome: Cancelar reservas coincidentes**
+Ator principal: Sistema
 Comportamento normal:
-O utilizador abre a secção Notificações.
-O sistema mostra as notificações, por ordem cronológica, com o estado lida ou não lida.
-O utilizador marca uma notificação como lida ou não lida.
+1. O sistema identifica as reservas aprovadas do espaço cujo período coincide com a atividade letiva.
+2. O sistema altera o estado dessas reservas para Cancelada e regista o cancelamento.
+3. O sistema cancela as requisições de equipamento associadas a essas reservas.
+4. O sistema notifica os utilizadores afetados, com o tipo AtividadeLetiva.
 
-Nome: Confirmar utilização de espaço
-
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador seleciona a reserva aprovada do espaço que está a utilizar.
-O sistema verifica que a confirmação ocorre entre o início da reserva e os 15 minutos seguintes.
-O sistema regista a confirmação com a data e a hora.
-Extensões:
-2a. Os 15 minutos já passaram: o sistema recusa a confirmação, e a reserva passa a Não comparência.
-
-Nome: Registar levantamento de equipamento
-
-Ator principal: Funcionário
-Comportamento normal:
-O funcionário seleciona a requisição ativa do utilizador.
-O funcionário regista o levantamento com a data.
-O sistema calcula a data prevista de devolução, com base no prazo definido para o equipamento.
-
-Nome: Registar devolução de equipamento
-
-Ator principal: Funcionário
-Comportamento normal:
-O funcionário seleciona a requisição a devolver.
-O funcionário regista a data da devolução.
-O funcionário regista o estado do equipamento (segue-se Registar estado do equipamento).
-O sistema altera o estado da requisição para Devolvida e desbloqueia novas requisições do utilizador.
-Extensões:
-2a. A devolução é posterior à data prevista: a requisição já está EmAtraso. O sistema regista a devolução fora de prazo.
-
-Nome: Registar estado do equipamento (extensão de Registar devolução de equipamento)
-
-Ator principal: Funcionário
-Comportamento normal:
-O funcionário indica o estado do equipamento.
-Se houver danos, o funcionário descreve os danos.
-O sistema guarda o estado e os danos na devolução.
-Gestor
-
-Nome: Ver reservas dos espaços
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um espaço do seu departamento.
-O sistema mostra todas as reservas desse espaço, com o utilizador, o período e o estado.
-
-Nome: Aprovar ou rejeitar pedido de reserva
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um pedido Pendente de um espaço do seu departamento.
-O gestor escolhe aprovar.
-O sistema altera o estado da reserva para Aprovada e regista a decisão.
-O sistema notifica o utilizador.
-Extensões:
-2a. O gestor escolhe rejeitar: o sistema pede o motivo, altera o estado para Rejeitada e cancela as requisições associadas.
-2b. O pedido está pendente há 24 horas: o sistema envia ao gestor um alerta (AlertaGestor).
-2c. O gestor não decide até ao prazo de decisão: o sistema aprova a reserva automaticamente, se o espaço estiver disponível.
-
-Nome: Registar atividade letiva
-
-Ator principal: Gestor
-Inclui: Cancelar reservas coincidentes
-Comportamento normal:
-O gestor seleciona a opção Registar atividade letiva.
-O gestor indica o espaço, o nome, a data e a hora de início e de fim da atividade.
-O sistema guarda a atividade letiva.
-O sistema cancela as reservas aprovadas que coincidem com a atividade (segue-se Cancelar reservas coincidentes).
-O sistema confirma o registo.
-Extensões:
-2a. O espaço não pertence ao departamento do gestor: o sistema recusa o registo.
-
-Nome: Criar espaço
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona a opção Criar espaço.
-O gestor indica o nome, o edifício, o tipo de espaço, a lotação máxima, o equipamento fixo, o horário de utilização e se o espaço é reservável por alunos.
-O sistema associa o espaço ao departamento do gestor.
-O sistema confirma a criação.
-Extensões:
-2a. Falta um dado obrigatório: o sistema pede o dado em falta.
-
-Nome: Editar espaço
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um espaço do seu departamento.
-O gestor altera os dados do espaço.
-O sistema guarda as alterações e confirma.
-Extensões:
-1a. O espaço não pertence ao departamento do gestor: o sistema recusa a alteração.
-
-Nome: Remover espaço
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um espaço do seu departamento.
-O gestor confirma a remoção.
-O sistema remove o espaço e confirma.
-Extensões:
-2a. O espaço tem reservas aprovadas futuras: o sistema avisa o gestor e pede que trate primeiro dessas reservas.
-
-Nome: Marcar espaço como indisponível
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um espaço ou equipamento do seu departamento.
-O gestor indica o período e o motivo (por exemplo, manutenção).
-O sistema bloqueia novas reservas ou requisições desse recurso no período.
-O sistema cancela as reservas já existentes no período.
-O sistema notifica os utilizadores afetados.
-Extensões:
-2a. O período indicado já passou: o sistema recusa a operação.
-
-Nome: Gerir equipamento requisitável
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um equipamento do seu departamento.
-O gestor define a quantidade existente e o prazo de devolução.
-O sistema guarda as alterações e confirma.
-Extensões:
-2a. O gestor quer tornar o equipamento indisponível: segue-se Marcar espaço como indisponível.
-
-Nome: Levantar bloqueio por não comparências
-
-Ator principal: Gestor
-Comportamento normal:
-O gestor seleciona um utilizador bloqueado num dos seus espaços.
-O gestor levanta o bloqueio antes do fim do prazo de 30 dias.
-O sistema regista o levantamento e permite novas reservas ao utilizador.
-
-Nome: Consultar histórico
-
-Ator principal: Gestor
-Inclui: Consultar taxa de ocupação
-Comportamento normal:
-O gestor seleciona um espaço do seu departamento.
-O sistema mostra o histórico de pedidos do espaço.
-O gestor pode consultar a taxa de ocupação do espaço.
-
-Nome: Consultar taxa de ocupação
-
-Ator principal: Gestor (incluído em Consultar histórico)
-Comportamento normal:
-O sistema calcula, para o mês escolhido, o tempo ocupado a dividir pelo tempo disponível no horário do espaço.
-O sistema considera apenas as reservas confirmadas.
-O sistema apresenta a percentagem.
-Administrador
-
-Nome: Registar gestor
-
-Ator principal: Administrador
-Inclui: Associar gestor a departamento
-Comportamento normal:
-O administrador indica o nome e o email institucional do gestor.
-O sistema cria a conta do gestor.
-O sistema associa o gestor a um departamento (segue-se Associar gestor a departamento).
-Extensões:
-2a. O email já está registado: o sistema recusa o registo.
-
-Nome: Associar gestor a departamento
-
-Ator principal: Administrador (incluído em Registar gestor)
-Comportamento normal:
-O administrador seleciona um gestor e um departamento.
-O sistema cria a associação entre o gestor e o departamento.
-O sistema confirma a associação.
-Sistema (incluído)
-
-Nome: Cancelar reservas coincidentes
-
-Ator principal: Sistema (incluído em Registar atividade letiva)
-Comportamento normal:
-O sistema identifica as reservas aprovadas do espaço cujo período coincide com a atividade letiva.
-O sistema altera o estado dessas reservas para Cancelada e regista o cancelamento.
-O sistema cancela as requisições de equipamento associadas a essas reservas.
-O sistema notifica os utilizadores afetados, com o tipo AtividadeLetiva.
