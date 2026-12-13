@@ -12,22 +12,22 @@
 
 ***
 
-Nome: Pedir reserva de espaço
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador escolhe um espaço da pesquisa.
-O utilizador indica a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
-O sistema verifica que o número de participantes não excede a lotação máxima.
-O sistema verifica que não existe reserva aprovada sobreposta nem atividade letiva no mesmo período.
-O sistema cria a reserva com estado Pendente.
-O sistema informa o utilizador de que o pedido foi submetido.
-Extensões:
-3a. O número de participantes excede a lotação máxima: o sistema recusa o pedido e pede um número válido.
-4a. Existe reserva aprovada sobreposta: o sistema recusa o pedido e mostra o conflito.
-4b. O período coincide com uma atividade letiva no mesmo espaço: o sistema recusa o pedido, porque a atividade letiva tem prioridade.
-5a. O utilizador é aluno e o espaço não é reservável por alunos: o sistema recusa o pedido.
-5b. O utilizador é aluno e as horas da semana civil, contando reservas Pendentes e Aprovadas, ultrapassam 6 horas: o sistema recusa o pedido.
-5c. O espaço é uma sala de reuniões pedida por docente ou funcionário: segue-se Reservar sala de reuniões.
+**Nome: Pedir reserva de espaço**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador escolhe um espaço da pesquisa.
+2. O utilizador indica a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
+3. O sistema verifica que o número de participantes não excede a lotação máxima.
+4. O sistema verifica que não existe reserva aprovada sobreposta nem atividade letiva no mesmo período.
+5. O Sistema cria a reserva com estado Pendente.
+6. O sistema informa o utilizador de que o pedido foi submetido.
+* Extensões:
+> 3a. O número de participantes excede a lotação máxima: o sistema recusa o pedido e pede um número válido.
+> 4a. Existe reserva aprovada sobreposta: o sistema recusa o pedido e mostra o conflito.
+> 4b. O período coincide com uma atividade letiva no mesmo espaço: o sistema recusa o pedido, porque a atividade letiva tem prioridade.
+> 5a. O utilizador é aluno e o espaço não é reservável por alunos: o sistema recusa o pedido.
+> 5b. O utilizador é aluno e as horas da semana civil, contando reservas Pendentes e Aprovadas, ultrapassam 6 horas: o sistema recusa o pedido.
+> 5c. O espaço é uma sala de reuniões pedida por docente ou funcionário: segue-se Reservar sala de reuniões.
 
 Nome: Reservar sala de reuniões (extensão de Pedir reserva de espaço)
 
