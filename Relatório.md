@@ -45,11 +45,21 @@ Face às inconsistências e ambiguidades propositadamente introduzidas no enunci
 ## 5. Requisitos
 Cada requisito tem um identificador: RU para requisitos de utilizador e RS para requisitos de sistema.
 
-
-
-
-
-
+### 5.1 Requisitos de utilizador
+* Autenticação
+> RU-01 Deve ser possível entrar no sistema com a conta institucional da Universidade de Évora.
+* Espaços
+> RU-02 O sistema deve permitir criar, editar e remover espaços dos departamentos que gere.
+> RU-03 Deve ser possível registar, para cada espaço, o edifício, o tipo de espaço, a lotação máxima, o equipamento fixo e o horário de utilização.
+> RU-04 O sistema deve permitir marcar um espaço como indisponível.
+* Equipamento
+> RU-05 O sistema deve permitir definir os tipos de equipamento requisitável e a quantidade existente de cada um.
+> RU-06 O sistema deve permitir registar o levantamento de equipamento.
+> RU-07 O sistema deve permitir registar a devolução de equipamento, o seu estado e eventuais danos.
+> RU-08 O sistema deve permitir marcar equipamento como indisponível durante um período.
+> RU-09 Deve ser possível consultar o equipamento disponível num determinado período, com a quantidade de cada tipo.
+> RU-10 O sistema deve permitir requisitar equipamento de forma isolada ou associado à reserva de um espaço.
+> RU-11 O sistema deve registar e marcar o equipamento devolvido em atraso.
 
 
 
