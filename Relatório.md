@@ -28,6 +28,8 @@ O trabalho decorreu em iterações:
 3. Revisão de cada versão contra o enunciado e as regras de negócio, com correção das inconsistências encontradas.
 4. Descrição textual de cada caso de uso, no formato da disciplina: nome, ator principal, comportamento normal numerado e extensões. 
 
+***
+
 ## 4. Resolução de inconsistências e ambiguidades
 Face às inconsistências e ambiguidades propositadamente introduzidas no enunciado, defini os seguintes pressupostos de negócio:
 1. Cancelamento de reservas: estabeleceu-se um prazo-limite de 24 horas de antecedência para o cancelamento das reservas efetuadas no sistema.
@@ -41,6 +43,8 @@ Face às inconsistências e ambiguidades propositadamente introduzidas no enunci
 9. Canais de notificação: na ausência de especificação no enunciado, definiu-se que as notificações são enviadas por correio eletrónico (email) e disponibilizadas numa secção dedicada dentro da própria plataforma.
 10. Requisição associada: sempre que uma reserva seja cancelada ou rejeitada, a requisição associada é cancelada automaticamente e o utilizador é notificado.
 11. Aprovação automática após alerta: um pedido pendente há 24 horas gera um alerta ao gestor. Se o gestor não decidir nas 24 horas seguintes ao alerta, o sistema aprova a reserva automaticamente, desde que o espaço esteja disponível. Este pressuposto contraria a regra do enunciado segundo a qual as reservas são aprovadas pelo gestor.
+
+***
 
 ## 5. Requisitos
 Cada requisito tem um identificador: RU para requisitos de utilizador e RS para requisitos de sistema.
@@ -125,6 +129,8 @@ Cada requisito tem um identificador: RU para requisitos de utilizador e RS para 
 * Controlo de acesso
 > RS-34 O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
 
+***
+
 ## 6. Modelo de casos de uso
 ### 6.1 Atores
 * Utilizador: papel comum a alunos, docentes e funcionários, que especializam o ator Utilizador. Todos os casos de uso pressupõem que o utilizador está autenticado com a conta institucional (pré-condição comum, RU-01).
@@ -166,6 +172,8 @@ O modelo de classes traduz as entidades do enunciado e as regras de negócio em 
 * Prazos calculados a partir dos dados. Os limites de confirmação, cancelamento e decisão são derivados do início da reserva ou da data do pedido, para não guardar valores duplicados.
 * Regras junto da classe que as aplica. Cada restrição fica numa nota ligada à classe, para que quem lê o diagrama encontre a regra onde ela atua.
 * Autenticação fora do modelo de classes. Como no modelo de casos de uso, é uma pré-condição e não uma responsabilidade de uma classe.
+
+***
 
 8. Conclusão
 O modelo de casos de uso define o que cada ator faz no sistema, e o modelo de classes traduz essas funcionalidades em dados e regras. As decisões acima assentam no enunciado, nos requisitos e nos pressupostos da secção 4, o que dá a base necessária para a implementação real do sistema.
