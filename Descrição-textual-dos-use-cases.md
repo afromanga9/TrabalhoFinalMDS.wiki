@@ -8,7 +8,7 @@
 3. O utilizador pode filtrar por edifício, tipo de espaço, lotação mínima e equipamento existente.
 4. O sistema mostra os espaços disponíveis no período pedido.
 * Extensões:
-> 4a. Não há espaços disponíveis: o sistema informa o utilizador e sugere alterar o período ou os filtros.
+> 4a. Não há espaços disponíveis: o sistema informa o utilizador.
 
 ***
 
@@ -23,72 +23,75 @@
 6. O sistema informa o utilizador de que o pedido foi submetido.
 * Extensões:
 > 3a. O número de participantes excede a lotação máxima: o sistema recusa o pedido e pede um número válido.
-> 4a. Existe reserva aprovada sobreposta: o sistema recusa o pedido e mostra o conflito.
+> 4a. Existe reserva aprovada sobreposta: o sistema recusa o pedido.
 > 4b. O período coincide com uma atividade letiva no mesmo espaço: o sistema recusa o pedido, porque a atividade letiva tem prioridade.
 > 5a. O utilizador é aluno e o espaço não é reservável por alunos: o sistema recusa o pedido.
-> 5b. O utilizador é aluno e as horas da semana civil, contando reservas Pendentes e Aprovadas, ultrapassam 6 horas: o sistema recusa o pedido.
+> 5b. O utilizador é aluno e as reservas Pendentes e Aprovadas, ultrapassam 6 horas: o sistema recusa o pedido.
 > 5c. O espaço é uma sala de reuniões pedida por docente ou funcionário: segue-se Reservar sala de reuniões.
 
-Nome: Reservar sala de reuniões (extensão de Pedir reserva de espaço)
+***
 
-Ator principal: Docente ou Funcionário
-Comportamento normal:
-O utilizador escolhe uma sala de reuniões e indica o período, a finalidade e o número de participantes.
-O sistema verifica que a sala está disponível no período.
-O sistema aprova a reserva automaticamente e regista a decisão.
-O sistema notifica o utilizador de que a reserva foi aprovada.
-Extensões:
-2a. A sala não está disponível: o sistema recusa o pedido e informa o utilizador.
+**Nome: Reservar sala de reuniões**
+* Ator principal: Docente ou Funcionário
+* Comportamento normal:
+1. O utilizador escolhe uma sala de reuniões e indica o período, a finalidade e o número de participantes.
+2. O sistema verifica que a sala está disponível no período.
+3. O sistema aprova a reserva automaticamente e regista a decisão.
+4. O sistema notifica o utilizador de que a reserva foi aprovada.
+* Extensões:
+> 2a. A sala não está disponível: o sistema recusa o pedido e informa o utilizador.
 
-Nome: Pedir reserva recorrente (extensão de Pedir reserva de espaço)
+***
 
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador escolhe um espaço e a periodicidade (por exemplo, semanal).
-O utilizador indica o dia, a hora e a data final.
-O sistema gera uma reserva por cada ocorrência até à data final.
-O sistema valida cada ocorrência como um pedido de reserva.
-O sistema informa o utilizador das ocorrências criadas.
-Extensões:
-4a. Uma ocorrência está em conflito: o sistema não a cria, regista o conflito e informa o utilizador.
+**Nome: Pedir reserva recorrente**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador escolhe um espaço e a periodicidade.
+2. O utilizador indica o dia, a hora e a data final.
+3. O sistema gera uma reserva por cada ocorrência até à data final.
+4. O sistema valida cada ocorrência como um pedido de reserva.
+5. O sistema informa o utilizador das ocorrências criadas.
+* Extensões:
+> 4a. Uma ocorrência está em conflito: o sistema não a cria, regista o conflito e informa o utilizador.
 
-Nome: Requisitar equipamento
+***
 
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador escolhe o tipo de equipamento e a quantidade.
-O sistema verifica que a quantidade está disponível no período.
-O sistema verifica que o utilizador não tem equipamento em atraso.
-O sistema cria a requisição com estado Ativa.
-Extensões:
-2a. O equipamento está indisponível ou não há quantidade suficiente: o sistema recusa o pedido.
-3a. O utilizador tem equipamento em atraso: o sistema recusa o pedido até à devolução.
-Especializações:
-Requisitar equipamento isolado: a requisição não está ligada a nenhuma reserva.
-Requisitar equipamento associado a reserva de espaço: a requisição é feita durante o pedido de reserva (extensão de Pedir reserva de espaço). Se a reserva for cancelada ou rejeitada, a requisição é cancelada.
+**Nome: Requisitar equipamento**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador escolhe o tipo de equipamento e a quantidade.
+2. O sistema verifica que a quantidade está disponível no período.
+3. O sistema verifica que o utilizador não tem equipamento em atraso.
+4. O sistema cria a requisição com estado Ativa.
+* Extensões:
+> 2a. O equipamento está indisponível ou não há quantidade suficiente: o sistema recusa o pedido.
+> 3a. O utilizador tem equipamento em atraso: o sistema recusa o pedido até à devolução.
 
-Nome: Consultar reservas
+***
 
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador seleciona a opção Consultar reservas.
-O sistema mostra as reservas do utilizador, com o espaço, o período e o estado de cada uma.
+**Nome: Consultar reservas**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador seleciona a opção Consultar reservas.
+2. O sistema mostra as reservas do utilizador, com o espaço, o período e o estado de cada uma.
 
-Nome: Cancelar reserva
+***
 
-Ator principal: Utilizador
-Inclui: Consultar reservas
-Comportamento normal:
-O utilizador seleciona a reserva a cancelar, através de Consultar reservas.
-O sistema verifica que faltam mais de 24 horas para o início da reserva.
-O sistema altera o estado da reserva para Cancelada e regista o cancelamento.
-O sistema cancela as requisições de equipamento associadas.
-O sistema notifica o utilizador.
-Extensões:
-2a. Faltam menos de 24 horas: o sistema recusa o cancelamento.
+**Nome: Cancelar reserva**
+* Ator principal: Utilizador
+* Inclui: Consultar reservas
+* Comportamento normal:
+1. O utilizador seleciona a reserva a cancelar, através de Consultar reservas.
+2. O sistema verifica que faltam mais de 24 horas para o início da reserva.
+3. O sistema altera o estado da reserva para Cancelada e regista o cancelamento.
+4. O sistema cancela as requisições de equipamento associadas.
+5. O sistema notifica o utilizador.
+**Extensões:**
+> 2a. Faltam menos de 24 horas: o sistema recusa o cancelamento.
+
+***
 
 Nome: Consultar notificações
-
 Ator principal: Utilizador
 Comportamento normal:
 O utilizador abre a secção Notificações.
