@@ -125,6 +125,19 @@ Cada requisito tem um identificador: RU para requisitos de utilizador e RS para 
 * Controlo de acesso
 > RS-34 O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
 
+## 6. Modelo de casos de uso
+### 6.1 Atores
+* Utilizador: papel comum a alunos, docentes e funcionários, que especializam o ator Utilizador. Todos os casos de uso pressupõem que o utilizador está autenticado com a conta institucional (pré-condição comum, RU-01).
+* Gestor: gere os espaços e equipamentos do seu departamento, decide as reservas e levanta bloqueios.
+* Administrador: regista os gestores e associa-os aos departamentos.
+### 6.2 Objetivo
+O modelo de casos de uso mostra o que o sistema faz para cada tipo de utilizador, sem descrever como é implementado. Serve para validar que as funcionalidades cobrem os requisitos de utilizador (RU) e que cada uma dá um resultado observável a um ator.
+* Os requisitos de utilizador (RU-01 a RU-26) definem o que cada ator deve conseguir fazer.
+* Os requisitos de sistema (RS) e os pressupostos da secção 4 definem as condições e os prazos de cada funcionalidade.
+### 6.3 Decisões e respetivas razões
+
+
+
 
 
 
