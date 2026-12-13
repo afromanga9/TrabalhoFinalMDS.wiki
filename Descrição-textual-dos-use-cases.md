@@ -69,6 +69,37 @@
 
 ***
 
+**Nome: Requisitar equipamento isolado**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador seleciona a opção Requisitar equipamento isolado.
+2. O utilizador escolhe o tipo de equipamento, a quantidade e a data de levantamento.
+3. O sistema verifica que o equipamento não está indisponível e que existe quantidade suficiente nessa data.
+4. O sistema verifica que o utilizador não tem equipamento em atraso.
+5. O sistema cria a requisição com estado Ativa, sem ligação a nenhuma reserva.
+6. O sistema confirma o pedido ao utilizador.
+* Extensões:
+> 3a. Equipamento indisponível ou quantidade insuficiente: o sistema recusa o pedido.
+> 4a. O utilizador tem equipamento em atraso: o sistema recusa o pedido até à devolução.
+
+***
+
+**Nome: Requisitar equipamento associado a reserva de espaço**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. Ao pedir uma reserva de espaço, o utilizador seleciona a opção de adicionar equipamento (segue-se Pedir reserva de espaço).
+2. O utilizador escolhe o tipo de equipamento e a quantidade.
+3. O sistema verifica que o equipamento está disponível no período da reserva.
+4. O sistema verifica que o utilizador não tem equipamento em atraso.
+5. O sistema cria a requisição associada à reserva, com estado Ativa.
+6. O sistema informa o utilizador de que a reserva e a requisição foram submetidas.
+* Extensões:
+> 3a. Equipamento indisponível ou quantidade insuficiente: o sistema recusa o equipamento e o utilizador pode submeter a reserva sem equipamento ou cancelar o pedido.
+> 4a. O utilizador tem equipamento em atraso: o sistema recusa o equipamento até à devolução.
+> 6a. A reserva é cancelada ou rejeitada: o sistema cancela a requisição associada.
+
+***
+
 **Nome: Consultar reservas**
 * Ator principal: Utilizador
 * Comportamento normal:
