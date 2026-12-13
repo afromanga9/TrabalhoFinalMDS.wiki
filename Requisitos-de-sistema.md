@@ -1,6 +1,5 @@
 # Autenticação e controlo de acesso
 * O sistema deve reconhecer o tipo de conta de cada utilizador (aluno, docente, funcionário, gestor ou administrador) e permitir o acesso apenas às funções correspondentes.
-* O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
 ***
 # Validação de reservas
 * O sistema deve impedir a aprovação de reservas que se sobreponham a outra reserva aprovada para o mesmo espaço.
@@ -49,7 +48,6 @@
 * O sistema deve cancelar automaticamente as reservas já existentes nesse período e notificar os utilizadores afetados.
 ***
 # Controlo de acesso
-* O sistema deve restringir as funções de gestão de cada espaço ao departamento ou serviço responsável.
 * O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
 
 
