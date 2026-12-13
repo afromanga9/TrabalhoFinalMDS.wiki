@@ -39,7 +39,7 @@ Face às inconsistências e ambiguidades propositadamente introduzidas no enunci
 7. Prazo de devolução de equipamento: o período máximo permitido para a restituição do material é de 48 horas.
 8. Cálculo da taxa de ocupação: a métrica é apurada mensalmente, correspondendo ao rácio entre o tempo efetivamente ocupado e o tempo total disponível, considerando-se exclusivamente as reservas confirmadas.
 9. Canais de notificação: na ausência de especificação no enunciado, definiu-se que as notificações são enviadas por correio eletrónico (email) e disponibilizadas numa secção dedicada dentro da própria plataforma.
-10. Estado da requisição associada: sempre que uma reserva seja cancelada ou rejeitada, a requisição associada é cancelada e passa ao estado "Cancelada".
+10. Requisição associada: sempre que uma reserva seja cancelada ou rejeitada, a requisição associada é cancelada automaticamente e o utilizador é notificado.
 11. Aprovação automática após alerta: um pedido pendente há 24 horas gera um alerta ao gestor. Se o gestor não decidir nas 24 horas seguintes ao alerta, o sistema aprova a reserva automaticamente, desde que o espaço esteja disponível. Este pressuposto contraria a regra do enunciado segundo a qual as reservas são aprovadas pelo gestor.
 
 ## 5. Requisitos
@@ -135,6 +135,48 @@ O modelo de casos de uso mostra o que o sistema faz para cada tipo de utilizador
 * Os requisitos de utilizador (RU-01 a RU-26) definem o que cada ator deve conseguir fazer.
 * Os requisitos de sistema (RS) e os pressupostos da secção 4 definem as condições e os prazos de cada funcionalidade.
 ### 6.3 Decisões e respetivas razões
+* Utilizador como ator generalizado. Alunos, docentes e funcionários especializam o ator Utilizador, porque partilham as funcionalidades de reserva e consulta e diferem apenas nas permissões.
+* Gestor e Administrador como atores separados. O gestor gere os espaços do seu departamento e o administrador regista gestores, por isso são responsabilidades distintas.
+* Autenticação como pré-condição. A autenticação institucional condiciona todos os casos de uso e não produz um resultado para o ator, por isso não aparece no diagrama.
+* Pedir reserva como ponto de entrada. As reservas de salas de reuniões, as reservas recorrentes e as requisições associadas são extensões desse caso de uso, o que mantém o fluxo normal simples.
+* Requisição isolada e associada como especializações. Ambas servem o mesmo objetivo, obter equipamento, e diferem apenas na ligação a uma reserva.
+* Atividade letiva registada pelo gestor. O registo inclui o cancelamento automático das reservas coincidentes, que é um comportamento do sistema e não uma ação do gestor.
+* Consulta de histórico com taxa de ocupação. A taxa de ocupação faz parte da análise do histórico do espaço e é incluída nessa consulta.
+* Registo de gestores com associação ao departamento. O administrador não conclui o registo sem associar o gestor a um departamento, por isso as duas ações formam um só caso de uso.
+
+***
+
+## 7. Modelo de classes
+### 7.1 Objetivo
+O modelo de classes traduz as entidades do enunciado e as regras de negócio em estrutura de dados e comportamento, e serve de base para a implementação.
+### 7.2 Base
+* O enunciado define as entidades principais: espaço, equipamento, reserva, utilizador, departamento, edifício, indisponibilidade e notificação.
+* Os requisitos de sistema e os pressupostos da secção 4 definem os valores, os prazos e as regras.
+### 7.3 Principais decisões
+* Utilizador com tipo e especializações. O atributo tipo identifica o papel, e Gestor, DocenteFuncionario e Administrador são especializações. Os alunos são utilizadores com tipo = Aluno, sem especialização própria, porque as suas regras são limites e restrições.
+* Docente e Funcionário na mesma classe. Ambos reservam espaços da mesma forma. A diferença de papel, que é o levantamento e a devolução de equipamento, fica como restrição, o que mantém o modelo simples.
+* Salas de reuniões como especialização de Espaço. A aprovação automática de reservas por docentes e funcionários fica numa operação própria desta classe, em vez de uma regra espalhada pelo modelo.
+* Eventos com data como classes de registo. Aprovação, Confirmação, Cancelamento, Levantamento e Devolução guardam a data e o motivo de cada ação, o que mantém o histórico exigido pelo gestor sem repetir atributos.
+* Reserva recorrente como composição de reservas. Cada ocorrência é uma reserva, validada e cancelável de forma individual. A série apenas organiza essas reservas.
+* Requisição de equipamento com duas especializações. A requisição isolada e a associada a reserva partilham a validação e o atraso, e a associada cancela-se com a reserva.
+* Indisponibilidade de um espaço ou de um equipamento. Cada indisponibilidade afeta um recurso, e as reservas e requisições existentes no período são canceladas e notificadas.
+* Bloqueio ligado ao utilizador. Ao atingir três não comparências, o utilizador fica com um bloqueio de 30 dias, que o gestor pode levantar antes do fim.
+* Atividade letiva como classe própria. Liga-se ao espaço, e o seu registo cancela as reservas aprovadas que coincidem.
+* Limite semanal de 6 horas no utilizador. Regra de negócio aplicada aos alunos, e não um valor configurável por utilizador.
+* Prazos calculados a partir dos dados. Os limites de confirmação, cancelamento e decisão são derivados do início da reserva ou da data do pedido, para não guardar valores duplicados.
+* Regras junto da classe que as aplica. Cada restrição fica numa nota ligada à classe, para que quem lê o diagrama encontre a regra onde ela atua.
+* Autenticação fora do modelo de classes. Como no modelo de casos de uso, é uma pré-condição e não uma responsabilidade de uma classe.
+
+8. Conclusão
+O modelo de casos de uso define o que cada ator faz no sistema, e o modelo de classes traduz essas funcionalidades em dados e regras. As decisões acima assentam no enunciado, nos requisitos e nos pressupostos da secção 4, o que dá a base necessária para a implementação real do sistema.
+
+
+
+
+
+
+
+
 
 
 
