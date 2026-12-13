@@ -60,6 +60,32 @@ Cada requisito tem um identificador: RU para requisitos de utilizador e RS para 
 > RU-09 Deve ser possível consultar o equipamento disponível num determinado período, com a quantidade de cada tipo.
 > RU-10 O sistema deve permitir requisitar equipamento de forma isolada ou associado à reserva de um espaço.
 > RU-11 O sistema deve registar e marcar o equipamento devolvido em atraso.
+* Pesquisa e pedido de reserva
+> RU-12 O sistema deve permitir pesquisar espaços disponíveis num determinado dia e hora.
+> RU-13 O sistema deve permitir filtrar a pesquisa por edifício, tipo de espaço, lotação mínima e equipamento existente.
+> RU-14 O sistema deve permitir pedir a reserva de um espaço, indicando a data, a hora de início e de fim, a finalidade e o número previsto de participantes.
+> RU-15 O sistema deve permitir fazer reservas recorrentes, por exemplo semanais, até uma data indicada.
+> RU-16 O sistema deve verificar as permissões de reserva por tipo de conta.
+> RU-17 Ao pedir uma reserva, deve ser possível saber se não pode ser feita por sobreposição com outra reserva aprovada ou com uma atividade letiva.
+> RU-18 Os gestores devem conseguir consultar o histórico de pedidos e a taxa de ocupação dos espaços.
+* Aprovação
+> RU-19 Deve ser possível saber de imediato se uma reserva de sala de reuniões, feita por docente ou funcionário, ficou aprovada.
+> RU-20 Os utilizadores devem poder cancelar as suas reservas.
+* Confirmação e cancelamento
+> RU-21 O sistema deve permitir confirmar a utilização do espaço no início da reserva.
+> RU-22 O sistema deve permitir cancelar uma reserva antes do início da mesma.
+* Consulta
+> RU-23 O utilizador deve conseguir consultar as próprias reservas e o respetivo estado a qualquer momento.
+> RU-24 Deve ser possível ao gestor listar todas as reservas dos seus espaços.
+> RU-25 Deve ser possível ao gestor consultar o histórico de cada espaço.
+* Notificações
+> RU-26 Os utilizadores devem ser notificados em relação ao estado ou à confirmação da reserva.
+
+### 5.2 Requisitos de sistema
+* Autenticação e controlo de acesso
+
+
+
 
 
 
