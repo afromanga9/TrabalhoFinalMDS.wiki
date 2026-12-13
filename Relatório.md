@@ -83,7 +83,47 @@ Cada requisito tem um identificador: RU para requisitos de utilizador e RS para 
 
 ### 5.2 Requisitos de sistema
 * Autenticação e controlo de acesso
-
+> RS-01 O sistema deve reconhecer o tipo de conta de cada utilizador (aluno, docente, funcionário, gestor ou administrador) e permitir o acesso apenas às funções correspondentes.
+* Validação de reservas
+> RS-03 O sistema deve impedir a aprovação de reservas que se sobreponham a outra reserva aprovada para o mesmo espaço.
+> RS-04 O sistema deve dar prioridade às atividades letivas: em caso de pedidos sobrepostos, escolhe a reserva associada a uma atividade letiva, e cancela automaticamente as reservas aprovadas que coincidam com uma atividade letiva, notificando os utilizadores afetados.
+> RS-05 O sistema deve recusar os pedidos de alunos que ultrapassem o limite de 6 horas de reserva por semana civil (de segunda a domingo), contando as reservas aprovadas e pendentes e excluindo as canceladas e rejeitadas.
+> RS-06 O sistema deve verificar que o número de participantes não excede a lotação máxima do espaço definida pelo gestor.
+> Aprovação e encaminhamento
+> RS-07 O sistema deve aprovar automaticamente os pedidos de reserva de salas de reuniões feitos por docentes e funcionários, desde que o espaço esteja disponível.
+> RS-08 O sistema deve encaminhar os restantes pedidos para o gestor responsável pelo espaço.
+> RS-09 O sistema deve enviar um alerta ao gestor quando um pedido fica pendente há 24 horas.
+> RS-10 O sistema deve aprovar automaticamente um pedido pendente que o gestor não tenha decidido nas 24 horas seguintes ao alerta, desde que o espaço esteja disponível.
+* Cancelamento
+> RS-11 O sistema deve permitir o cancelamento de uma reserva apenas até 24 horas antes do seu início, e impedi-lo depois desse prazo.
+> Confirmação e não comparência
+> RS-12 O sistema deve permitir a confirmação da utilização de uma reserva durante uma janela de 15 minutos, a contar do início da reserva.
+> RS-13 O sistema deve libertar automaticamente as reservas não confirmadas no fim da janela, registando-as como não comparência.
+> RS-14 O sistema deve contar as não comparências de cada utilizador e bloqueá-lo para novas reservas durante 30 dias ao atingir três.
+> RS-15 O sistema deve permitir que o gestor responsável pelo espaço levante o bloqueio antes do fim do prazo, e levantá-lo automaticamente após 30 dias.
+* Equipamento
+> RS-16 O sistema deve cancelar a requisição de equipamento associada a uma reserva que seja cancelada ou rejeitada.
+> RS-17 O sistema deve registar o levantamento e a devolução de cada equipamento, com a data.
+> RS-18 O sistema deve permitir que o gestor do espaço defina o prazo de devolução do equipamento, que é de 48 horas por defeito.
+> RS-19 O sistema deve assinalar como em atraso o equipamento não devolvido dentro desse prazo, e bloquear novas requisições ao utilizador enquanto o equipamento não for devolvido.
+> RS-20 O sistema deve impedir que equipamento marcado como indisponível seja incluído em novas requisições.
+* Consulta e relatórios
+> RS-21 O sistema deve mostrar a cada utilizador as suas reservas e o respetivo estado.
+> RS-22 O sistema deve mostrar ao gestor todas as reservas dos espaços que gere.
+> RS-23 O sistema deve apresentar apenas ao gestor do espaço o histórico de pedidos.
+> RS-24 O sistema deve calcular, mensalmente, a taxa de ocupação de cada espaço como o tempo ocupado a dividir pelo tempo disponível no horário de utilização, em percentagem, considerando apenas as reservas confirmadas.
+* Notificações
+> RS-25 O sistema deve enviar um email ao utilizador sempre que uma reserva ou requisição é aprovada, rejeitada, cancelada, afetada por uma indisponibilidade ou cancelada por uma atividade letiva.
+> RS-26 O email deve identificar o evento, o espaço ou equipamento, a data e a hora e, quando aplicável, o motivo.
+> RS-27 O motivo do email deve ser genérico, mas corresponder ao que aconteceu (por exemplo, "o espaço ficou indisponível para manutenção no período da sua reserva").
+> RS-28 O sistema deve guardar cada notificação numa secção própria ("Notificações"), onde o utilizador a consulta.
+> RS-29 O sistema deve assinalar cada notificação como lida ou não lida.
+* Indisponibilidade
+> RS-30 O sistema deve permitir marcar um espaço ou equipamento como indisponível durante um período.
+> RS-31 O sistema deve impedir novas reservas ou requisições do espaço ou equipamento durante esse período.
+> RS-32 O sistema deve cancelar automaticamente as reservas já existentes nesse período e notificar os utilizadores afetados.
+* Controlo de acesso
+> RS-34 O sistema deve permitir apenas aos administradores registar gestores e associá-los a um departamento ou serviço.
 
 
 
