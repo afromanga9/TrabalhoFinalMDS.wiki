@@ -175,7 +175,7 @@ O modelo de classes traduz as entidades do enunciado e as regras de negócio em 
 
 ***
 
-8. Conclusão
+### 8. Conclusão
 O modelo de casos de uso define o que cada ator faz no sistema, e o modelo de classes traduz essas funcionalidades em dados e regras. As decisões acima assentam no enunciado, nos requisitos e nos pressupostos da secção 4, o que dá a base necessária para a implementação real do sistema.
 
 
