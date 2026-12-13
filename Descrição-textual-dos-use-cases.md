@@ -1,18 +1,18 @@
-Utilizador (Aluno, Docente, Funcionário)
+**Utilizador (Aluno, Docente, Funcionário)**
 
-Nome: Pesquisar espaços
+**Nome: Pesquisar espaços**
+* Ator principal: Utilizador
+* Comportamento normal:
+1. O utilizador seleciona a opção Pesquisar espaços.
+2. O sistema pede o dia, a hora de início e a hora de fim.
+3. O utilizador pode filtrar por edifício, tipo de espaço, lotação mínima e equipamento existente.
+4. O sistema mostra os espaços disponíveis no período pedido.
+* Extensões:
+> 4a. Não há espaços disponíveis: o sistema informa o utilizador e sugere alterar o período ou os filtros.
 
-Ator principal: Utilizador
-Comportamento normal:
-O utilizador seleciona a opção Pesquisar espaços.
-O sistema pede o dia, a hora de início e a hora de fim.
-O utilizador pode filtrar por edifício, tipo de espaço, lotação mínima e equipamento existente.
-O sistema mostra os espaços disponíveis no período pedido.
-Extensões:
-4a. Não há espaços disponíveis: o sistema informa o utilizador e sugere alterar o período ou os filtros.
+***
 
 Nome: Pedir reserva de espaço
-
 Ator principal: Utilizador
 Comportamento normal:
 O utilizador escolhe um espaço da pesquisa.
