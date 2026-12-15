@@ -313,11 +313,4 @@
 
 ***
 
-**Nome: Cancelar reservas coincidentes**
-Ator principal: Sistema
-Comportamento normal:
-1. O sistema identifica as reservas aprovadas do espaço cujo período coincide com a atividade letiva.
-2. O sistema altera o estado dessas reservas para Cancelada e regista o cancelamento.
-3. O sistema cancela as requisições de equipamento associadas a essas reservas.
-4. O sistema notifica os utilizadores afetados, com o tipo AtividadeLetiva.
 
